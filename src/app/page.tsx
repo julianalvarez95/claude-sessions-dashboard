@@ -11,7 +11,7 @@ import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { ProjectTreemap } from "@/components/ProjectTreemap";
 import { SessionGrid } from "@/components/SessionGrid";
 import { WeeklySummary } from "@/components/WeeklySummary";
-import { TerrainMap } from "@/components/TerrainMap";
+import { ProjectBubbleChart } from "@/components/ProjectBubbleChart";
 
 const DEFAULT_FILTERS: FilterState = {
   source: "real",
@@ -88,7 +88,7 @@ export default function Home() {
               projects={data?.projects ?? []}
               onProjectClick={onProjectClick}
             />
-            <TerrainMap days={data?.days ?? []} projects={data?.projects ?? []} />
+            <ProjectBubbleChart projects={data?.projects ?? []} onProjectClick={onProjectClick} />
             <WeeklySummary source={filters.source} />
             <div className="mt-6">
               <h2 className="text-sm font-semibold text-gray-300 mb-4">
