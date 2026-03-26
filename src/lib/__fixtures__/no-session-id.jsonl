@@ -1,0 +1,2 @@
+{"type":"user","cwd":"/Users/test/other-project","timestamp":"2026-03-02T09:00:00.000Z","isMeta":false,"isSidechain":false,"message":{"role":"user","content":[{"type":"text","text":"What is TypeScript?"}]}}
+{"type":"assistant","cwd":"/Users/test/other-project","timestamp":"2026-03-02T09:00:03.000Z","message":{"role":"assistant","usage":{"input_tokens":50,"output_tokens":100},"content":[{"type":"text","text":"TypeScript is a superset of JavaScript."}]}}

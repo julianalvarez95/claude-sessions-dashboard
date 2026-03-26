@@ -1,0 +1,5 @@
+{"type":"user","sessionId":"corrupt-session","cwd":"/Users/test/corrupt-project","timestamp":"2026-03-03T08:00:00.000Z","isMeta":false,"isSidechain":false,"message":{"role":"user","content":"First valid prompt"}}
+{INVALID JSON LINE}
+{"type":"assistant","sessionId":"corrupt-session","timestamp":"2026-03-03T08:00:05.000Z","message":{"role":"assistant","usage":{"input_tokens":80,"output_tokens":120}}}
+another bad line without braces
+{"type":"user","sessionId":"corrupt-session","cwd":"/Users/test/corrupt-project","timestamp":"2026-03-03T08:01:00.000Z","isMeta":false,"isSidechain":false,"message":{"role":"user","content":"Second valid prompt after corrupt lines"}}

@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Claude Sessions Dashboard
 
-## Getting Started
+A local-first dashboard that reads Claude Code session files (`.jsonl`) from disk, computes activity metrics, and visualizes them. No database, no auth, no cloud sync.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` (already provided):
 
-## Learn More
+```
+CLAUDE_SESSIONS_PATH=   # blank = default ~/.claude/projects/
+```
 
-To learn more about Next.js, take a look at the following resources:
+Set `CLAUDE_SESSIONS_PATH` to point to any directory containing `.jsonl` session files.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Modes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Real** — reads from `~/.claude/projects/` (or `CLAUDE_SESSIONS_PATH`). Auto-falls back to mock if empty.
+- **Mock** — deterministic dataset of 7 projects × 90 days. Toggle with the Real/Mock button or `?source=mock`.
 
-## Deploy on Vercel
+## Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Activity heatmap (last 90 days)
+- Project treemap colored by status (active / inactive / abandoned)
+- 3D terrain map (falls back to 2D bar chart if WebGL unavailable)
+- Weekly Markdown summary with copy button
+- Session cards with expandable prompts
+- Privacy toggle — hide prompts (stored in `localStorage`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tests
+
+```bash
+npm run test
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+## File Structure
+
+```
+src/
+  app/
+    page.tsx              # Main dashboard
+    api/sessions/         # GET /api/sessions
+    api/summary/          # GET /api/summary
+  components/             # All UI components
+  lib/
+    types.ts              # Shared TypeScript types
+    parser.ts             # JSONL parser
+    aggregations.ts       # Data aggregations
+    mock-data.ts          # Deterministic mock dataset
+    cache.ts              # In-memory memoization
+    summary.ts            # Weekly summary generator
+    project-classifier.ts # Path → project metadata
+    utils.ts              # Formatting helpers
+  hooks/
+    useSessions.ts        # Data fetching hook
+```
