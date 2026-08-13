@@ -58,9 +58,9 @@ export function WeeklySummary({ source }: WeeklySummaryProps) {
 
   return (
     <div className="bg-gray-900 rounded-lg border border-gray-700 p-4 mb-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-4">
         <h2 className="text-sm font-semibold text-gray-300">Weekly Summary</h2>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 whitespace-nowrap">
           <button
             onClick={() => shiftWeek(-1)}
             className="text-gray-400 hover:text-white px-2 py-1 text-sm"

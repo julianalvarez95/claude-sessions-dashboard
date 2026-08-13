@@ -29,8 +29,22 @@ export function extractTextFromContent(
     .trim();
 }
 
+// Tag prefixes the Claude Code CLI uses for synthetic turns (slash commands,
+// bash tool echoes, local command output) rather than text a person typed.
+const SYNTHETIC_MESSAGE_PREFIXES = [
+  "<command-message>",
+  "<command_message>",
+  "<bash-input>",
+  "<bash-stdout>",
+  "<bash-stderr>",
+  "<local-command-stdout",
+  "<local-command-stderr",
+];
+
+/** True for synthetic turns CLI tooling injects rather than text a person actually typed. */
 function isCommandMessage(text: string): boolean {
-  return text.startsWith("<command-message>") || text.startsWith("<command_message>");
+  if (text.includes("<command-name>") || text.includes("<command_name>")) return true;
+  return SYNTHETIC_MESSAGE_PREFIXES.some((prefix) => text.startsWith(prefix));
 }
 
 /** Parse a single .jsonl file content into a ParsedSession. */

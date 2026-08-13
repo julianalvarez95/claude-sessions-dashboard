@@ -52,10 +52,15 @@ export function ProjectBubbleChart({ projects, onProjectClick }: ProjectBubbleCh
       .domain([0, maxTokens * 1.1])
       .range([HEIGHT - MARGIN.bottom, MARGIN.top]);
 
+    // Radius range scales with container width so bubbles that are well
+    // separated on desktop don't collide once the same domain is compressed
+    // into a narrow mobile viewport.
+    const maxR = Math.max(18, Math.min(40, width * 0.03));
+    const minR = Math.max(6, Math.min(8, width * 0.006));
     const rScale = d3
       .scaleSqrt()
       .domain([0, maxActiveDays])
-      .range([8, 40]);
+      .range([minR, maxR]);
 
     // Axes
     const xAxis = d3.axisBottom(xScale).ticks(5).tickFormat(d3.format("d"));
@@ -154,16 +159,16 @@ export function ProjectBubbleChart({ projects, onProjectClick }: ProjectBubbleCh
 
   return (
     <div className="bg-gray-900 rounded-lg border border-gray-700 p-4 mb-6">
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
         <h2 className="text-sm font-semibold text-gray-300">Projects — Sessions vs Tokens</h2>
-        <div className="flex gap-3 text-xs text-gray-400">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
           {Object.entries(STATUS_COLORS).map(([status, color]) => (
             <span key={status} className="flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: color }} />
               {status}
             </span>
           ))}
-          <span className="text-gray-500">· bubble size = active days</span>
+          <span className="text-gray-500 whitespace-nowrap">· bubble size = active days</span>
         </div>
       </div>
       <div ref={containerRef} className="w-full overflow-hidden">

@@ -71,23 +71,30 @@ export function ProjectTreemap({ projects, onProjectClick }: ProjectTreemapProps
         .on("click", () => onProjectClick?.(proj.projectKey));
 
       if (area > 2000) {
+        const fontSize = Math.min(13, w / 7);
+        const maxChars = Math.max(3, Math.floor((w - 8) / (fontSize * 0.6)));
+        const label =
+          proj.projectName.length > maxChars
+            ? proj.projectName.slice(0, Math.max(1, maxChars - 1)) + "…"
+            : proj.projectName;
+
         cell
           .append("text")
           .attr("x", 4)
           .attr("y", 14)
-          .attr("font-size", Math.min(13, w / 7))
+          .attr("font-size", fontSize)
           .attr("fill", "white")
           .attr("pointer-events", "none")
-          .text(proj.projectName);
+          .text(label);
       }
     });
   }, [projects, onProjectClick]);
 
   return (
     <div className="bg-gray-900 rounded-lg border border-gray-700 p-4 mb-6">
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
         <h2 className="text-sm font-semibold text-gray-300">Projects by Token Usage</h2>
-        <div className="flex gap-3 text-xs text-gray-400">
+        <div className="flex flex-wrap gap-3 text-xs text-gray-400">
           {Object.entries(STATUS_COLORS).map(([status, color]) => (
             <span key={status} className="flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: color }} />

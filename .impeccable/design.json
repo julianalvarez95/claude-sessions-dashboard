@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-12T00:00:00.000Z",
+  "title": "Design System: Claude Sessions Dashboard",
+  "extensions": {
+    "colorMeta": {
+      "signal-green": { "role": "primary", "displayName": "Signal Green", "canonical": "#22c55e", "tonalRamp": ["#052e16", "#14532d", "#15803d", "#16a34a", "#22c55e", "#4ade80", "#86efac", "#dcfce7"] },
+      "void-black": { "role": "neutral", "displayName": "Void Black", "canonical": "#030712", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "#111827", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "surface-control": { "role": "neutral", "displayName": "Surface Control", "canonical": "#1f2937", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "border": { "role": "neutral", "displayName": "Border", "canonical": "#374151", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "text-secondary": { "role": "neutral", "displayName": "Text Secondary", "canonical": "#d1d5db", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "text-muted": { "role": "neutral", "displayName": "Text Muted", "canonical": "#6b7280", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "foreground": { "role": "neutral", "displayName": "Foreground", "canonical": "#f9fafb", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "caution-amber": { "role": "secondary", "displayName": "Caution Amber", "canonical": "#eab308", "tonalRamp": ["#422006", "#713f12", "#a16207", "#ca8a04", "#eab308", "#facc15", "#fde047", "#fef9c3"] },
+      "dormant-gray": { "role": "secondary", "displayName": "Dormant Gray", "canonical": "#6b7280", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#9ca3af", "#e5e7eb"] },
+      "mock-blue": { "role": "secondary", "displayName": "Mock Blue", "canonical": "#1d4ed8", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#eff6ff"] },
+      "privacy-orange": { "role": "secondary", "displayName": "Privacy Orange", "canonical": "#ea580c", "tonalRamp": ["#7c2d12", "#c2410c", "#ea580c", "#f97316", "#fb923a", "#fdba74", "#ffedd5", "#fff7ed"] },
+      "destructive-red": { "role": "tertiary", "displayName": "Destructive Red", "canonical": "#ef4444", "tonalRamp": ["#7f1d1d", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fca5a5", "#fee2e2", "#fef2f2"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Page title and KPI values — the biggest, boldest text in the system." },
+      "title": { "displayName": "Title", "purpose": "Section headers within panels." },
+      "body": { "displayName": "Body", "purpose": "Prompt excerpts, weekly-summary prose, general copy." },
+      "label": { "displayName": "Label", "purpose": "KPI labels, filter labels, chart axis text — usually uppercase and tracked." },
+      "mono": { "displayName": "Mono", "purpose": "Session IDs and other literal identifiers." }
+    },
+    "shadows": [
+      { "name": "floating-overlay", "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)", "purpose": "Chart tooltips only — the sole element detached from the resting surface layer." }
+    ],
+    "motion": [
+      { "name": "transition-standard", "value": "150ms ease", "purpose": "Default color/border transition on hover and focus (Tailwind's transition-colors)." },
+      { "name": "bubble-entrance", "value": "300ms cubic-bezier elastic (d3.easeElastic)", "purpose": "Bubble-chart mark entrance animation when data loads." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "KPI Tile",
+      "kind": "card",
+      "refersTo": "surface-panel",
+      "description": "The five-across metric row at the top of the dashboard — the console's headline numbers.",
+      "html": "<div class=\"ds-kpi\"><p class=\"ds-kpi-label\">Total Sessions</p><p class=\"ds-kpi-value\">1,284</p></div>",
+      "css": ".ds-kpi { background: #111827; border: 1px solid #374151; border-radius: 0.5rem; padding: 1rem; } .ds-kpi-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.25rem; } .ds-kpi-value { font-size: 1.5rem; font-weight: 700; color: #ffffff; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Highest-commitment action, e.g. 'Load mock data'.",
+      "html": "<button class=\"ds-btn-primary\">Load mock data</button>",
+      "css": ".ds-btn-primary { background: #22c55e; color: #030712; font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1rem; border: none; border-radius: 0.375rem; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #16a34a; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #030712, 0 0 0 4px #22c55e; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Lower-commitment action, e.g. 'Reset filters'.",
+      "html": "<button class=\"ds-btn-outline\">Reset</button>",
+      "css": ".ds-btn-outline { background: transparent; color: #d1d5db; font-size: 0.75rem; font-weight: 500; padding: 0.375rem 0.75rem; border: 1px solid #374151; border-radius: 0.375rem; transition: background-color 150ms ease; } .ds-btn-outline:hover { background: #1f2937; }"
+    },
+    {
+      "name": "Surface Panel",
+      "kind": "card",
+      "refersTo": "surface-panel",
+      "description": "The shared chart/section wrapper — every data block in the dashboard uses this exact treatment.",
+      "html": "<div class=\"ds-panel\"><h2 class=\"ds-panel-title\">Activity — last 90 days</h2></div>",
+      "css": ".ds-panel { background: #111827; border: 1px solid #374151; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem; } .ds-panel-title { font-size: 0.875rem; font-weight: 600; color: #d1d5db; margin-bottom: 0.75rem; }"
+    },
+    {
+      "name": "Status Badge — Active",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Project or session status indicator, active variant. Green/amber/gray trio reused identically everywhere status appears.",
+      "html": "<span class=\"ds-badge ds-badge-active\">active</span>",
+      "css": ".ds-badge { display: inline-block; font-size: 0.75rem; padding: 0.125rem 0.375rem; border-radius: 0.25rem; border: 1px solid; } .ds-badge-active { background: rgba(34, 197, 94, 0.15); color: #86efac; border-color: #15803d; }"
+    },
+    {
+      "name": "Status Badge — Inactive",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Project or session status indicator, inactive variant.",
+      "html": "<span class=\"ds-badge ds-badge-inactive\">inactive</span>",
+      "css": ".ds-badge { display: inline-block; font-size: 0.75rem; padding: 0.125rem 0.375rem; border-radius: 0.25rem; border: 1px solid; } .ds-badge-inactive { background: rgba(234, 179, 8, 0.15); color: #fde047; border-color: #a16207; }"
+    },
+    {
+      "name": "Status Badge — Abandoned",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Project or session status indicator, abandoned variant.",
+      "html": "<span class=\"ds-badge ds-badge-abandoned\">abandoned</span>",
+      "css": ".ds-badge { display: inline-block; font-size: 0.75rem; padding: 0.125rem 0.375rem; border-radius: 0.25rem; border: 1px solid; } .ds-badge-abandoned { background: #1f2937; color: #9ca3af; border-color: #4b5563; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Date pickers and other free-text controls in the filter bar.",
+      "html": "<input type=\"date\" class=\"ds-input\" />",
+      "css": ".ds-input { background: #1f2937; color: #ffffff; font-size: 0.875rem; border: 1px solid #4b5563; border-radius: 0.25rem; padding: 0.25rem 0.5rem; } .ds-input:focus { outline: none; border-color: #22c55e; }"
+    },
+    {
+      "name": "Source Toggle",
+      "kind": "custom",
+      "refersTo": "source-toggle",
+      "description": "Signature segmented control switching between Real and Mock data. Template for any future binary-mode control.",
+      "html": "<div class=\"ds-toggle\"><button class=\"ds-toggle-segment ds-toggle-active-real\">Real</button><button class=\"ds-toggle-segment ds-toggle-inactive\">Mock</button></div>",
+      "css": ".ds-toggle { display: inline-flex; border-radius: 0.375rem; overflow: hidden; border: 1px solid #4b5563; } .ds-toggle-segment { font-size: 0.875rem; font-weight: 500; padding: 0.375rem 0.75rem; border: none; transition: background-color 150ms ease; } .ds-toggle-active-real { background: #15803d; color: #ffffff; } .ds-toggle-inactive { background: #1f2937; color: #9ca3af; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Command Center",
+    "overview": "This is a monitoring console, not a marketing surface — built for someone watching signals across dozens of AI coding sessions at once. Void Black anchors every screen; a single reserved accent, Signal Green, marks whatever is real, active, or actionable right now. Everything else lives on a tight grayscale ramp, layered by tone rather than shadow, so the eye reads depth the way it reads a terminal or an ops dashboard: darkest at rest, lighter as it approaches something to act on.\n\nThe voice is dense, technical, and no-nonsense. Information density beats whitespace; a screen that shows five KPIs, a heatmap, a treemap, a bubble chart, and a session list at once is doing its job, not overcrowding it. This explicitly rejects the bright, airy, illustration-heavy gloss of consumer SaaS marketing pages — nothing here should ever look like it's trying to sell something. It should look like it's reporting something.\n\nBecause the product itself doubles as portfolio evidence, craft shows up in restraint and consistency rather than ornament: the same status vocabulary, the same panel wrapper, the same border-driven depth model, repeated exactly everywhere it applies. The rigor is the pitch.",
+    "keyCharacteristics": [
+      "Void-black base with a strict grayscale layering system — no shadows carry depth.",
+      "One reserved accent (Signal Green) for \"real\" and \"active\"; every other color is a deliberate, narrow-scoped exception.",
+      "A fixed three-color status vocabulary (green/amber/gray) reused identically across every chart, badge, and legend.",
+      "Dense, utilitarian components — built for scanning many data points fast, not for lingering on any one control."
+    ],
+    "rules": [
+      { "name": "The Status Trio Rule", "body": "Every status indicator — badges, chart fills, legends, filters — uses exactly #22c55e / #eab308 / #6b7280 for active / inactive / abandoned, with zero exceptions and zero new status colors. A user who learns the trio once should never have to relearn it in a different component.", "section": "colors" },
+      { "name": "The One Signal Rule", "body": "Signal Green marks exactly one thing: \"this is real and active.\" It never appears as pure decoration — every instance is either the Real-mode toggle, an active-status indicator, a primary action, or a focus ring.", "section": "colors" },
+      { "name": "The No-Display-Type Rule", "body": "There is no larger type step than Headline. A future hero or marketing surface should not inherit this system's scale as-is — Command Center typography tops out at \"biggest number on the console,\" not \"biggest headline on a page.\"", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest. Box-shadow is reserved for elements that float above the page (tooltips) and never appears on a resting card, panel, or button.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do reuse the exact Status Trio hex values (#22c55e / #eab308 / #6b7280) for every active/inactive/abandoned indicator — badges, chart fills, legends, filters.",
+      "Do wrap every chart and data section in the same Surface Panel treatment (Panel background, 1px Border, 0.5rem radius, 1rem padding, 1.5rem bottom margin) so unrelated sections still read as one system.",
+      "Do convey depth and interactive state through grayscale layering and border-color shifts, never through shadow or glow, outside of floating tooltips.",
+      "Do reserve Signal Green for \"real and active\" — Real-mode toggle, active status, primary actions, input focus."
+    ],
+    "donts": [
+      "Don't introduce a fourth status color, or reuse an existing accent (Mock Blue, Privacy Orange) for a status meaning it doesn't already carry.",
+      "Don't add box-shadow, glassmorphism, or glow to resting cards, panels, or buttons — flat-by-default is load-bearing, not incidental.",
+      "Don't load a display/body font pairing or any webfont; the system commits to the native system-ui stack.",
+      "Don't make prompt content visible by default anywhere new content surfaces it — the privacy toggle convention is a product commitment, not just a UI pattern."
+    ]
+  }
+}
