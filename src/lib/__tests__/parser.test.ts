@@ -135,6 +135,26 @@ describe("parseFile - empty session", () => {
   });
 });
 
+describe("parseFile - synthetic slash-command messages", () => {
+  const filePath = fix("command-message.jsonl");
+  const content = readFix("command-message.jsonl");
+  const session = parseFile(filePath, content);
+
+  it("filters out <command-name>-led messages regardless of tag order", () => {
+    expect(session.firstPrompt).toBe("Help me refactor this function");
+    expect(session.lastPrompt).toBe("Looks good, ship it");
+  });
+
+  it("filters out <local-command-stdout> and <bash-input>/<bash-stdout> tool output", () => {
+    expect(session.lastPrompt).toBe("Looks good, ship it");
+    expect(session.lastPrompt).not.toContain("local-command-stdout");
+  });
+
+  it("does not count synthetic command/tool-output messages toward messageCount", () => {
+    expect(session.messageCount).toBe(2);
+  });
+});
+
 describe("parseFile - timestamp fallback duration", () => {
   const noTurnDuration = [
     JSON.stringify({

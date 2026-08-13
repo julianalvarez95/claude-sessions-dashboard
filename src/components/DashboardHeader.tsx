@@ -14,19 +14,21 @@ function KPI({
   label,
   value,
   loading,
+  className,
 }: {
   label: string;
   value: string;
   loading: boolean;
+  className?: string;
 }) {
   return (
-    <Card className="bg-gray-900 border-gray-700">
+    <Card className={`bg-gray-900 border-gray-700 ${className ?? ""}`}>
       <CardContent className="p-4">
         <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">{label}</p>
         {loading ? (
           <Skeleton className="h-7 w-24 bg-gray-700" />
         ) : (
-          <p className="text-2xl font-bold text-white">{value}</p>
+          <p className="text-2xl font-bold text-white truncate">{value}</p>
         )}
       </CardContent>
     </Card>
@@ -52,7 +54,12 @@ export function DashboardHeader({ data, loading }: DashboardHeaderProps) {
         <KPI label="Total Tokens" value={formatTokenCount(totalTokens)} loading={loading} />
         <KPI label="Active Projects" value={String(activeProjects)} loading={loading} />
         <KPI label="Active Days" value={String(activeDays)} loading={loading} />
-        <KPI label="Top Project" value={topProject} loading={loading} />
+        <KPI
+          label="Top Project"
+          value={topProject}
+          loading={loading}
+          className="col-span-2 md:col-span-1"
+        />
       </div>
     </div>
   );
